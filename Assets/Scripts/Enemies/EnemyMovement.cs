@@ -8,6 +8,7 @@ public class EnemyMovement : MonoBehaviour
 
     private int index = 1;
     private SpriteRenderer sr;
+    private Vector3 offset;
 
     void Awake()
     {
@@ -18,37 +19,42 @@ public class EnemyMovement : MonoBehaviour
     {
         if (Waypoints.points == null || Waypoints.points.Length < 2)
         {
-            Debug.LogError("No waypoints found. Is the Waypoints object in the scene?");
+            Debug.LogError("No waypoints found.");
             enabled = false;
             return;
         }
-        transform.position = Waypoints.points[0].position;
+
+        offset = new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f), 0f);
+        transform.position = Waypoints.points[0].position + offset;
     }
 
     void Update()
     {
-        Vector3 target = Waypoints.points[index].position;
+        Vector3 target = Waypoints.points[index].position + offset;
         Vector3 dir = target - transform.position;
 
-        if (sr != null && Mathf.Abs(dir.x) > 0.01f)
-            sr.flipX = dir.x < 0;
+        if (sr != null && Mathf.Abs(dir.x) > 0.1f)
+            sr.flipX = dir.x < 0f;
 
         transform.position = Vector3.MoveTowards(
             transform.position, target, speed * slowFactor * Time.deltaTime);
 
-        if (Vector3.Distance(transform.position, target) < 0.05f)
+        if ((transform.position - target).sqrMagnitude < 0.0025f)
         {
             index++;
             if (index >= Waypoints.points.Length)
-            {
                 ReachBase();
-            }
         }
+    }
+
+    void LateUpdate()
+    {
+        if (sr != null)
+            sr.sortingOrder = 1000 - Mathf.RoundToInt(transform.position.y * 10f);
     }
 
     void ReachBase()
     {
-        // later: GameManager.Instance.LoseLife();
         Destroy(gameObject);
     }
 }

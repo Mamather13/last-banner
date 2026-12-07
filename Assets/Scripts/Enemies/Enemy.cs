@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    public int lifeDamage = 1;
     public float maxHealth = 100f;
     public int goldReward = 10;
 
@@ -23,7 +24,8 @@ public class Enemy : MonoBehaviour
     void Die()
     {
         dead = true;
-        // later: GameManager.Instance.AddGold(goldReward);
+        if (GameManager.Instance != null)
+        GameManager.Instance.AddGold(goldReward);
         Destroy(gameObject);
     }
 }

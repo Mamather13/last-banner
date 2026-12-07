@@ -55,6 +55,13 @@ public class EnemyMovement : MonoBehaviour
 
     void ReachBase()
     {
-        Destroy(gameObject);
+    int damage = 1;
+    Enemy e = GetComponent<Enemy>();
+    if (e != null) damage = e.lifeDamage;
+
+    if (GameManager.Instance != null)
+        GameManager.Instance.LoseLife(damage);
+
+    Destroy(gameObject);
     }
 }

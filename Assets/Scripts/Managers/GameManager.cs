@@ -59,9 +59,14 @@ public class GameManager : MonoBehaviour
 
     void GameOver()
     {
-        IsGameOver = true;
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
-        Time.timeScale = 0f;
+    IsGameOver = true;
+
+    if (gameOverPanel == null)
+        Debug.LogError("Game Over Panel is NOT assigned on the GameManager!");
+    else
+        gameOverPanel.SetActive(true);
+
+    Time.timeScale = 0f;
     }
 
     public void Restart()

@@ -80,4 +80,9 @@ public class GameManager : MonoBehaviour
         if (livesText != null) livesText.text = "Lives: " + Lives;
         if (goldText != null) goldText.text = "Gold: " + Gold;
     }
+    public void LoadMainMenu()
+    {
+    Time.timeScale = 1f;
+    SceneManager.LoadScene("MainMenu");
+    }
 }

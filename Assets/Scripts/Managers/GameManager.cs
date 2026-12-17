@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text livesText;
     public TMP_Text goldText;
     public GameObject gameOverPanel;
+    public GameObject winPanel;
 
     public int Lives { get; private set; }
     public int Gold { get; private set; }
@@ -30,7 +31,16 @@ public class GameManager : MonoBehaviour
         Lives = startingLives;
         Gold = startingGold;
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(false);
         UpdateUI();
+    }
+    
+    public void Win()
+    {
+    if (IsGameOver) return;
+    IsGameOver = true;
+    if (winPanel != null) winPanel.SetActive(true);
+    Time.timeScale = 0f;
     }
 
     public void LoseLife(int amount)

@@ -2,15 +2,29 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public int lifeDamage = 1;
+    public static int AliveCount;
+
     public float maxHealth = 100f;
     public int goldReward = 10;
+    public int lifeDamage = 1;
 
     private float health;
     private bool dead = false;
 
     void Awake()
     {
+        health = maxHealth;
+        AliveCount++;
+    }
+
+    void OnDestroy()
+    {
+        AliveCount = Mathf.Max(0, AliveCount - 1);
+    }
+
+    public void ScaleHealth(float multiplier)
+    {
+        maxHealth *= multiplier;
         health = maxHealth;
     }
 
@@ -25,7 +39,7 @@ public class Enemy : MonoBehaviour
     {
         dead = true;
         if (GameManager.Instance != null)
-        GameManager.Instance.AddGold(goldReward);
+            GameManager.Instance.AddGold(goldReward);
         Destroy(gameObject);
     }
 }

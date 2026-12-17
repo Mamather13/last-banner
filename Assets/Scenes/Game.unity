@@ -11154,7 +11154,7 @@ MonoBehaviour:
   fastPrefab: {fileID: 3406510416282414027, guid: 43890d3fb59b429448b3da986fa3eb25, type: 3}
   brutePrefab: {fileID: 3406510416282414027, guid: b28eae8c437077d449e80e53b11494c3, type: 3}
   bossPrefab: {fileID: 3406510416282414027, guid: 44c84f24a7f2e48479596c4a455866ac, type: 3}
-  totalWaves: 2
+  totalWaves: 10
   firstWaveDelay: 10
   timeBetweenWaves: 15
   healthGrowthPerWave: 0.15
@@ -18402,7 +18402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1afa09e305b264d9634ca21090ab8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  startingLives: 5
+  startingLives: 20
   startingGold: 150
   livesText: {fileID: 247292573}
   goldText: {fileID: 1772527}

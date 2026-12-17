@@ -10,11 +10,15 @@ public class Enemy : MonoBehaviour
 
     private float health;
     private bool dead = false;
+    private HealthBar bar;
 
     void Awake()
     {
         health = maxHealth;
         AliveCount++;
+
+        bar = GetComponent<HealthBar>();
+        if (bar == null) bar = gameObject.AddComponent<HealthBar>();
     }
 
     void OnDestroy()
@@ -26,12 +30,17 @@ public class Enemy : MonoBehaviour
     {
         maxHealth *= multiplier;
         health = maxHealth;
+        if (bar != null) bar.SetRatio(1f);
     }
 
     public void TakeDamage(float amount)
     {
         if (dead) return;
+
         health -= amount;
+        DamagePopup.Create(transform.position + new Vector3(0f, 0.9f, 0f), amount);
+        if (bar != null) bar.SetRatio(health / maxHealth);
+
         if (health <= 0f) Die();
     }
 

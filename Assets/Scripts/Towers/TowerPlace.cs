@@ -17,6 +17,10 @@ public class TowerPlacer : MonoBehaviour
     private bool placing;
     private bool canPlace;
     private Camera cam;
+    private LineRenderer ghostRing;
+    private Material ringMaterial;
+
+    public bool IsPlacing => placing;
 
     void Awake()
     {
@@ -41,8 +45,41 @@ public class TowerPlacer : MonoBehaviour
         foreach (SpriteRenderer r in ghostRenderers)
             r.sortingOrder = 5000;
 
+        BuildGhostRing();
+
         placing = true;
         UpdateGhost();
+    }
+
+    void BuildGhostRing()
+    {
+        Tower t = ghost.GetComponentInChildren<Tower>();
+        float radius = t != null ? t.range : 3.5f;
+
+        GameObject go = new GameObject("RangeRing");
+        go.transform.SetParent(ghost.transform, false);
+
+        ghostRing = go.AddComponent<LineRenderer>();
+        ghostRing.useWorldSpace = false;
+        ghostRing.loop = true;
+        ghostRing.widthMultiplier = 0.06f;
+        ghostRing.sortingOrder = 4999;
+
+        const int n = 64;
+        ghostRing.positionCount = n;
+        for (int i = 0; i < n; i++)
+        {
+            float a = (i / (float)n) * Mathf.PI * 2f;
+            ghostRing.SetPosition(i, new Vector3(Mathf.Cos(a) * radius, Mathf.Sin(a) * radius, 0f));
+        }
+
+        if (ringMaterial == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+            if (shader == null) shader = Shader.Find("Sprites/Default");
+            ringMaterial = new Material(shader);
+        }
+        ghostRing.material = ringMaterial;
     }
 
     public void EndPlacement()
@@ -53,7 +90,9 @@ public class TowerPlacer : MonoBehaviour
 
         if (canPlace && GameManager.Instance.SpendGold(towerCost))
         {
-            Instantiate(towerPrefab, ghost.transform.position, Quaternion.identity);
+            GameObject placed = Instantiate(towerPrefab, ghost.transform.position, Quaternion.identity);
+            Tower tower = placed.GetComponent<Tower>();
+            if (tower != null) tower.invested = towerCost;
         }
 
         CancelPlacement();
@@ -93,6 +132,12 @@ public class TowerPlacer : MonoBehaviour
         Color tint = canPlace ? validColor : invalidColor;
         foreach (SpriteRenderer r in ghostRenderers)
             r.color = tint;
+
+        if (ghostRing != null)
+        {
+            Color ringColor = canPlace ? new Color(0.4f, 1f, 0.4f, 0.9f) : new Color(1f, 0.3f, 0.3f, 0.9f);
+            ghostRing.startColor = ghostRing.endColor = ringColor;
+        }
     }
 
     Vector3 MouseWorld()

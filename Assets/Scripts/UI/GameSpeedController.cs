@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Attach to the Canvas in the Game scene. Builds the 0.5x / 1x / 2x buttons on Play.
 public class GameSpeedController : MonoBehaviour
 {
     [Header("Position (from top-right corner)")]
@@ -30,7 +29,6 @@ public class GameSpeedController : MonoBehaviour
 
     public void SetSpeed(float speed)
     {
-        // Keep the game frozen on the Game Over and Win screens
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         Time.timeScale = speed;
@@ -44,7 +42,6 @@ public class GameSpeedController : MonoBehaviour
         GameObject go = new GameObject("Speed " + labels[index],
             typeof(RectTransform), typeof(Image), typeof(Button));
         go.transform.SetParent(transform, false);
-        // Draw first so the Game Over and Win panels cover these buttons
         go.transform.SetSiblingIndex(index);
 
         RectTransform rect = go.GetComponent<RectTransform>();

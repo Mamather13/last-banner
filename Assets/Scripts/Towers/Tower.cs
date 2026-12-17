@@ -28,9 +28,9 @@ public class Tower : MonoBehaviour
 
     [Header("Selling")]
     public float sellRefund = 0.7f;
-    [HideInInspector] public int invested; // gold spent on this tower (set by TowerPlacer)
+    [HideInInspector] public int invested;
 
-    public int Level { get; private set; }  // number of upgrades bought
+    public int Level { get; private set; }
     public bool IsMaxLevel => Level >= upgrades.Length;
     public TowerUpgrade NextUpgrade => IsMaxLevel ? null : upgrades[Level];
     public int SellValue => Mathf.RoundToInt(invested * sellRefund);

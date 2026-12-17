@@ -5,8 +5,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
 
-// Click a tower to see its range and upgrade/sell it.
-// Add this to ONE empty GameObject in the Game scene. Everything else builds itself at runtime.
 public class TowerSelector : MonoBehaviour
 {
     public LayerMask towerLayers = ~0;
@@ -15,9 +13,9 @@ public class TowerSelector : MonoBehaviour
 
     [Header("Panel (floats next to the selected tower)")]
     public Vector2 panelSize = new Vector2(460f, 270f);
-    public float worldGap = 1.0f;        // distance from tower centre to panel edge, in world units
-    public float screenMargin = 20f;     // keep this far from the screen edges
-    public float bottomMargin = 160f;    // keep panel above the shop bar
+    public float worldGap = 1.0f;      
+    public float screenMargin = 20f;    
+    public float bottomMargin = 160f;   
     public float infoFontSize = 28f;
     public float buttonFontSize = 26f;
     public float buttonHeight = 76f;
@@ -93,7 +91,6 @@ public class TowerSelector : MonoBehaviour
         {
             Tower t = h.GetComponentInParent<Tower>();
             if (t == null || !t.enabled) continue;
-            // if towers overlap, pick the one drawn in front (lowest y)
             if (best == null || t.transform.position.y < best.transform.position.y) best = t;
         }
 
@@ -101,8 +98,6 @@ public class TowerSelector : MonoBehaviour
         else Deselect();
     }
 
-    // Only real UI (buttons, or our own panel) blocks world clicks.
-    // Invisible full-screen panels/images no longer swallow them.
     bool IsOverBlockingUI(out string hitName)
     {
         hitName = null;
@@ -133,7 +128,7 @@ public class TowerSelector : MonoBehaviour
         selected = t;
         ring.transform.position = t.transform.position;
         ring.gameObject.SetActive(true);
-        ringRadius = -1f; // force redraw
+        ringRadius = -1f;
         panel.SetActive(true);
         Refresh();
         PositionPanel();
@@ -194,8 +189,6 @@ public class TowerSelector : MonoBehaviour
         Deselect();
     }
 
-    // ---------- range ring ----------
-
     void BuildRing()
     {
         GameObject go = new GameObject("RangeRing");
@@ -225,7 +218,6 @@ public class TowerSelector : MonoBehaviour
         }
     }
 
-    // ---------- UI built in code ----------
 
     void BuildPanel()
     {
@@ -246,7 +238,6 @@ public class TowerSelector : MonoBehaviour
         panelRT.pivot = new Vector2(0f, 0.5f);
         panelRT.sizeDelta = panelSize;
 
-        // info text (top part)
         GameObject infoGO = new GameObject("Info", typeof(RectTransform));
         infoGO.transform.SetParent(panel.transform, false);
         infoText = infoGO.AddComponent<TextMeshProUGUI>();
@@ -260,7 +251,6 @@ public class TowerSelector : MonoBehaviour
         irt.offsetMin = new Vector2(16f, buttonHeight + 24f);
         irt.offsetMax = new Vector2(-16f, -12f);
 
-        // buttons (bottom part)
         float w = (panelSize.x - 48f) / 2f;
         upgradeBtn = MakeButton("UpgradeButton", new Vector2(16f, 12f), new Vector2(w, buttonHeight),
             new Color(0.2f, 0.6f, 0.25f), out upgradeLabel);
@@ -271,7 +261,6 @@ public class TowerSelector : MonoBehaviour
         sellBtn.onClick.AddListener(OnSellClicked);
     }
 
-    // Put the panel beside the selected tower; flip to the left side / clamp if it would leave the screen.
     void PositionPanel()
     {
         if (selected == null || panelRT == null) return;

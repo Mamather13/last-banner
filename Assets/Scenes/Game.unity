@@ -1308,12 +1308,12 @@ RectTransform:
   - {fileID: 1484164287}
   - {fileID: 1685144594}
   - {fileID: 2050390297}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 631366544}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 960, y: 540}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &297914387
 MonoBehaviour:
@@ -10275,12 +10275,12 @@ RectTransform:
   - {fileID: 1374420204}
   - {fileID: 1052837416}
   - {fileID: 703163446}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 631366544}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 960, y: 540}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &489261089
 MonoBehaviour:
@@ -11154,7 +11154,7 @@ MonoBehaviour:
   fastPrefab: {fileID: 3406510416282414027, guid: 43890d3fb59b429448b3da986fa3eb25, type: 3}
   brutePrefab: {fileID: 3406510416282414027, guid: b28eae8c437077d449e80e53b11494c3, type: 3}
   bossPrefab: {fileID: 3406510416282414027, guid: 44c84f24a7f2e48479596c4a455866ac, type: 3}
-  totalWaves: 10
+  totalWaves: 2
   firstWaveDelay: 10
   timeBetweenWaves: 15
   healthGrowthPerWave: 0.15
@@ -11838,8 +11838,10 @@ RectTransform:
   - {fileID: 1772526}
   - {fileID: 724392475}
   - {fileID: 1158860646}
+  - {fileID: 297914386}
   - {fileID: 1119806945}
   - {fileID: 1908716269}
+  - {fileID: 489261088}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -18400,7 +18402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1afa09e305b264d9634ca21090ab8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  startingLives: 20
+  startingLives: 5
   startingGold: 150
   livesText: {fileID: 247292573}
   goldText: {fileID: 1772527}
@@ -20897,8 +20899,6 @@ SceneRoots:
   - {fileID: 878951623}
   - {fileID: 890838814}
   - {fileID: 631366544}
-  - {fileID: 489261088}
-  - {fileID: 297914386}
   - {fileID: 1717553890}
   - {fileID: 1558857226}
   - {fileID: 1445333204}

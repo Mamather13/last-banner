@@ -39,7 +39,12 @@ public class GameManager : MonoBehaviour
     {
     if (IsGameOver) return;
     IsGameOver = true;
-    if (winPanel != null) winPanel.SetActive(true);
+
+    if (winPanel == null)
+        Debug.LogError("Win Panel is NOT assigned on the GameManager!");
+    else
+        winPanel.SetActive(true);
+
     Time.timeScale = 0f;
     }
 

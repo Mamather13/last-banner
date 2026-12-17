@@ -48,7 +48,7 @@ public class WaveSpawner : MonoBehaviour
 
         if (countdownText != null) countdownText.text = "Defeat the last orcs!";
 
-        while (Enemy.AliveCount > 0)
+        while (CountAliveEnemies() > 0)
         {
             if (GameManager.Instance.IsGameOver) yield break;
             yield return null;
@@ -127,5 +127,9 @@ public class WaveSpawner : MonoBehaviour
     {
         if (waveText != null)
             waveText.text = "Wave: " + CurrentWave + "/" + totalWaves;
+    }
+    int CountAliveEnemies()
+    {
+    return FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
     }
 }

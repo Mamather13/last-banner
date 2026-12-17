@@ -11751,6 +11751,7 @@ GameObject:
   - component: {fileID: 631366543}
   - component: {fileID: 631366542}
   - component: {fileID: 631366541}
+  - component: {fileID: 631366545}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -11849,6 +11850,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &631366545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631366540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cc5d62f19cddec4a80f37817d01c93b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSpeedController
+  offset: {x: -60, y: -150}
+  buttonSize: {x: 110, y: 70}
+  spacing: 10
+  normalColor: {r: 0.15, g: 0.15, b: 0.2, a: 0.85}
+  selectedColor: {r: 0.95, g: 0.7, b: 0.2, a: 1}
 --- !u!1 &678958450
 GameObject:
   m_ObjectHideFlags: 0

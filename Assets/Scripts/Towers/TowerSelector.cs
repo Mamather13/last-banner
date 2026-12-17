@@ -46,9 +46,11 @@ public class TowerSelector : MonoBehaviour
     {
         if (panel == null) return;
 
-        // Tower was sold/destroyed elsewhere
-        if (selected == null && panel.activeSelf) Deselect();
-
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        {
+            Deselect();
+            return;
+        }
         HandleClick();
 
         if (selected != null) Refresh();
